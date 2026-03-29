@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">💰 Finance Tracker</div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="income">Income</button>
+                <button class="nav-btn" data-section="expenses">Expenses</button>
+                <button class="nav-btn" data-section="budgets">Budgets</button>
+                <button class="nav-btn" data-section="reports">Reports</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <h1>Financial Dashboard</h1>
+                
+                <div class="month-selector">
+                    <button id="prevMonth">&lt; Previous</button>
+                    <span id="currentMonth">January 2026</span>
+                    <button id="nextMonth">Next &gt;</button>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="card income-card">
+                        <h3>Total Income</h3>
+                        <p class="amount" id="totalIncome">₹0.00</p>
+                    </div>
+                    <div class="card expense-card">
+                        <h3>Total Expenses</h3>
+                        <p class="amount" id="totalExpenses">₹0.00</p>
+                    </div>
+                    <div class="card balance-card">
+                        <h3>Net Balance</h3>
+                        <p class="amount" id="netBalance">₹0.00</p>
+                    </div>
+                    <div class="card savings-card">
+                        <h3>Savings Rate</h3>
+                        <p class="amount" id="savingsRate">0%</p>
+                    </div>
+                </div>
+
+                <!-- Budget Status -->
+                <div class="budget-section">
+                    <h2>Budget Status</h2>
+                    <div class="budget-card">
+                        <h3>Monthly Budget</h3>
+                        <div class="budget-info">
+                            <div class="budget-bar">
+                                <div class="budget-used" id="budgetUsedBar"></div>
+                            </div>
+                            <div class="budget-details">
+                                <span id="budgetSpent">₹0 / ₹0</span>
+                                <span id="budgetRemaining">₹0 remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-section">
+                    <h2>Recent Transactions</h2>
+                    <div id="recentTransactions" class="transaction-list">
+                        <p class="empty-message">No transactions yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Income Section -->
+            <section id="income" class="content-section">
+                <h1>Income Management</h1>
+                
+                <div class="form-container">
+                    <h2>Add Income</h2>
+                    <form id="incomeForm" class="transaction-form">
+                        <div class="form-group">
+                            <label>Income Amount *</label>
+                            <input type="number" id="incomeAmount" placeholder="Enter amount" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Income Source *</label>
+                            <input type="text" id="incomeSource" placeholder="e.g., Salary, Freelance" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="incomeCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="SALARY">Salary</option>
+                                <option value="FREELANCE">Freelance</option>
+                                <option value="INVESTMENT">Investment</option>
+                                <option value="BONUS">Bonus</option>
+                                <option value="GIFT">Gift</option>
+                                <option value="BUSINESS">Business</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" id="incomeDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="incomeDescription" placeholder="Optional notes about this income"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Add Income</button>
+                    </form>
+                </div>
+
+                <div class="income-list-container">
+                    <h2>Income History</h2>
+                    <div id="incomeList" class="transaction-list">
+                        <p class="empty-message">No income records yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expenses Section -->
+            <section id="expenses" class="content-section">
+                <h1>Expense Tracking</h1>
+                
+                <div class="form-container">
+                    <h2>Add Expense</h2>
+                    <form id="expenseForm" class="transaction-form">
+                        <div class="form-group">
+                            <label>Expense Amount *</label>
+                            <input type="number" id="expenseAmount" placeholder="Enter amount" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="expenseCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="FOOD">Food & Dining</option>
+                                <option value="TRANSPORT">Transportation</option>
+                                <option value="UTILITIES">Utilities</option>
+                                <option value="ENTERTAINMENT">Entertainment</option>
+                                <option value="HEALTHCARE">Healthcare</option>
+                                <option value="EDUCATION">Education</option>
+                                <option value="SHOPPING">Shopping</option>
+                                <option value="SUBSCRIPTIONS">Subscriptions</option>
+                                <option value="INSURANCE">Insurance</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method *</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="CASH">Cash</option>
+                                <option value="CREDIT_CARD">Credit Card</option>
+                                <option value="DEBIT_CARD">Debit Card</option>
+                                <option value="NET_BANKING">Net Banking</option>
+                                <option value="UPI">UPI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="expenseDescription" placeholder="Optional details">
+</textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Add Expense</button>
+                    </form>
+                    <div id="expenseMessage" class="message-box"></div>
+                </div>
+
+                <div class="expense-list-container">
+                    <h2>Expense History</h2>
+                    <div id="expenseList" class="transaction-list">
+                        <p class="empty-message">No expenses recorded yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budgets Section -->
+            <section id="budgets" class="content-section">
+                <h1>Budget Management</h1>
+                
+                <div class="budget-edit-container">
+                    <h2>Set Monthly Budget</h2>
+                    <form id="budgetForm" class="budget-form">
+                        <div class="form-group">
+                            <label>Monthly Limit *</label>
+                            <input type="number" id="monthlyLimit" placeholder="Enter monthly budget" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alert Threshold (%) *</label>
+                            <input type="number" id="alertThreshold" placeholder="80" min="1" max="100" value="80" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Set Budget</button>
+                    </form>
+                </div>
+
+                <div class="category-limits-container">
+                    <h2>Category Spending Limits</h2>
+                    <form id="categoryLimitForm" class="category-form">
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="categorySelect" required>
+                                <option value="">Select Category</option>
+                                <option value="FOOD">Food & Dining</option>
+                                <option value="TRANSPORT">Transportation</option>
+                                <option value="UTILITIES">Utilities</option>
+                                <option value="ENTERTAINMENT">Entertainment</option>
+                                <option value="HEALTHCARE">Healthcare</option>
+                                <option value="EDUCATION">Education</option>
+                                <option value="SHOPPING">Shopping</option>
+                                <option value="SUBSCRIPTIONS">Subscriptions</option>
+                                <option value="INSURANCE">Insurance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Limit Amount *</label>
+                            <input type="number" id="categoryLimit" placeholder="Enter category limit" step="0.01" min="0" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Set Category Limit</button>
+                    </form>
+                </div>
+
+                <div class="category-status-container">
+                    <h2>Category Budget Status</h2>
+                    <div id="categoryBudgets" class="category-list">
+                        <p class="empty-message">No category limits set yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <h1>Financial Reports</h1>
+                
+                <div class="report-summary">
+                    <h2>Monthly Summary</h2>
+                    <div class="summary-table">
+                        <table>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Amount</th>
+                            </tr>
+                            <tr>
+                                <td>Total Income</td>
+                                <td id="reportIncome">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Total Expenses</td>
+                                <td id="reportExpenses">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Net Savings</td>
+                                <td id="reportSavings">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Savings Rate</td>
+                                <td id="reportSavingsRate">0%</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="expense-breakdown">
+                    <h2>Expense Breakdown by Category</h2>
+                    <div id="categoryChart" class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                    <table id="categoryTable" class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>% of Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="savings-analysis">
+                    <h2>Savings Analysis</h2>
+                    <div id="savingsInfo" class="savings-card">
+                        <p><strong>Savings This Month:</strong> <span id="monthSavings">₹0.00</span></p>
+                        <p><strong>Average Monthly Savings:</strong> <span id="avgSavings">₹0.00</span></p>
+                        <p><strong>Savings Trend:</strong> <span id="savingsTrend">--</span></p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
